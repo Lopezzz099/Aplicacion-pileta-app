@@ -1,0 +1,46 @@
+{
+  "project_info": {
+    "project_number": "629771444396",
+    "project_id": "app-pileta",
+    "storage_bucket": "app-pileta.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:629771444396:android:3ee4ff3e28052c14737f09",
+        "android_client_info": {
+          "package_name": "com.example.pool_app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "629771444396-2igikicavl5aeha89eu5r5t1ksrnqu6k.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDdWvvXlOhc_OBlJNint-sSSGZ44ZvUZ6U"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "629771444396-2igikicavl5aeha89eu5r5t1ksrnqu6k.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "629771444396-kh2hero00ni1uodpske67e5qjkqdish6.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.flutterApplication1"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

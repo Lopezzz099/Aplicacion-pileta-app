@@ -11,20 +11,29 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:pool_app/main.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
+  testWidgets('Pool app loads correctly', (WidgetTester tester) async {
     // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+    await tester.pumpWidget(const PoolApp());
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    // Verify that the app title is displayed.
+    expect(find.text('Registrar pileta'), findsOneWidget);
+    expect(find.text('Cantidad de litros'), findsOneWidget);
+    expect(find.text('Guardar'), findsOneWidget);
+  });
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
+  testWidgets('Pool form accepts input and shows confirmation', (WidgetTester tester) async {
+    // Build our app and trigger a frame.
+    await tester.pumpWidget(const PoolApp());
+
+    // Enter text in the litros field.
+    await tester.enterText(find.byType(TextField), '5000');
+
+    // Tap the Guardar button.
+    await tester.tap(find.text('Guardar'));
     await tester.pump();
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    // Verify that the snackbar appears with the correct message.
+    expect(find.text('Pileta registrada con 5000 litros'), findsOneWidget);
   });
 }
+
