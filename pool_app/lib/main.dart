@@ -1,9 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'firebase_options.dart';
+import 'login_page.dart';
+import 'home_page.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp();
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
   runApp(const PoolApp());
 }
 
@@ -13,58 +19,20 @@ class PoolApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'App Pileta',
-      home: Scaffold(
-        appBar: AppBar(title: const Text('Bienvenido')),
-        body: const Center(child: Text('Firebase está inicializado')),
-      ),
-    );
-  }
-}
-
-class PoolForm extends StatefulWidget {
-  const PoolForm({super.key});
-
-  @override
-  State<PoolForm> createState() => _PoolFormState();
-}
-
-class _PoolFormState extends State<PoolForm> {
-  final _litrosController = TextEditingController();
-
-  @override
-  void dispose() {
-    _litrosController.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Registrar pileta')),
-      body: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: Column(
-          children: [
-            TextField(
-              controller: _litrosController,
-              keyboardType: TextInputType.number,
-              decoration: const InputDecoration(
-                labelText: 'Cantidad de litros',
-              ),
-            ),
-            const SizedBox(height: 20),
-            ElevatedButton(
-              onPressed: () {
-                final litros = int.tryParse(_litrosController.text) ?? 0;
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text('Pileta registrada con $litros litros')),
-                );
-              },
-              child: const Text('Guardar'),
-            ),
-          ],
-        ),
+      title: 'Pool App',
+      theme: ThemeData(primarySwatch: Colors.blue),
+      home: StreamBuilder<User?>(
+        stream: FirebaseAuth.instance.authStateChanges(),
+        builder: (context, snapshot) {
+          if (snapshot.connectionState == ConnectionState.waiting) {
+            return const Center(child: CircularProgressIndicator());
+          }
+          if (snapshot.hasData) {
+            return const HomePage();
+          } else {
+            return const LoginPage();
+          }
+        },
       ),
     );
   }
